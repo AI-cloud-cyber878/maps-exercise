@@ -27,11 +27,19 @@
         center: {lat:38.348484, lng:140.839695},
         zoom:15, mapId:"DEMO_MAP_ID"
       });
-      marker = new google.maps.marker.AdvancedMarkerElement({
-        map: map,
-        position: {lat:38.348484, lng:140.839695},
-        title: "指定地点"
-      });
+     const pin = new google.maps.marker.PinElement({
+  glyph: "★",
+  glyphColor: "#FFFFFF",
+  background: "#FF0000",
+  borderColor: "#FFFFFF",
+});
+
+marker = new google.maps.marker.AdvancedMarkerElement({
+  map: map,
+  position: { lat: 38.348484, lng: 140.839695 },
+  title: "指定地点",
+  content: pin.element,
+});
     }
     function showError(e) {
       document.getElementById("out").textContent = "位置取得エラー：" + e.message;
